@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SRMS Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f0f2f5; }
+        h1 { color: #333; }
+        nav a { margin-right: 20px; color: #007bff; text-decoration: none; font-size: 18px; }
+        form { display: inline; }
+        button { margin-top: 20px; padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Chuka University SRMS</h1>
+    <p>Logged in as: <strong th:text="${username}"></strong></p>
+
+        <nav>
+        <a th:href="@{/students}">Students</a>
+        <a th:href="@{/courses}">Courses</a>
+        <a th:href="@{/tutors}">Tutors</a>
+        <a th:href="@{/enrollments}">Enrollments</a>
+        <a th:href="@{/results}">Results</a>
+        <a th:href="@{/allocations}">Allocations</a>
+        <a th:href="@{/reports}">Reports</a>
+        <a th:href="@{/change-password}">Change Password</a>
+    </nav>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Allocations - SRMS</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f6f8; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #007bff; color: white; }
+        form.add { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        input, select { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #28a745; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+        a { color: #dc3545; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        nav a { margin-right: 15px; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/courses}">Courses</a>
+    <a th:href="@{/tutors}">Tutors</a>
+    <a th:href="@{/enrollments}">Enrollments</a>
+    <a th:href="@{/results}">Results</a>
+    <a th:href="@{/allocations}">Allocations</a>
+</nav>
+
+<h1>Course Allocations</h1>
+
+<form class="add" th:action="@{/allocations/add}" th:object="${newAllocation}" method="post">
+    <input type="text" placeholder="Allocation ID" th:field="*{allocationId}" required/>
+
+    <select th:field="*{courseId}" required>
+        <option value="">-- Select Course --</option>
+        <option th:each="c : ${courses}"
+                th:value="${c.courseId}"
+                th:text="${c.courseId + ' - ' + c.courseName}"></option>
+    </select>
+
+    <select th:field="*{tutorId}" required>
+        <option value="">-- Select Tutor --</option>
+        <option th:each="t : ${tutors}"
+                th:value="${t.tutorId}"
+                th:text="${t.tutorId + ' - ' + t.firstName + ' ' + t.lastName}"></option>
+    </select>
+
+    <input type="number" placeholder="Semester" th:field="*{semester}" required/>
+    <input type="number" placeholder="Year" th:field="*{year}" required/>
+
+    <button type="submit" style="grid-column: span 3;">Allocate Course</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Allocation ID</th><th>Course ID</th><th>Tutor ID</th>
+        <th>Semester</th><th>Year</th><th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${allocations}">
+        <td th:text="${a.allocationId}"></td>
+        <td th:text="${a.courseId}"></td>
+        <td th:text="${a.tutorId}"></td>
+        <td th:text="${a.semester}"></td>
+        <td th:text="${a.year}"></td>
+        <td><a th:href="@{/allocations/delete/{id}(id=${a.allocationId})}">Delete</a></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

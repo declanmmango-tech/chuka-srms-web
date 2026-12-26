@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutors - SRMS</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f6f8; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #007bff; color: white; }
+        form.add { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        input { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #28a745; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+        a { color: #dc3545; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        nav a { margin-right: 15px; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/courses}">Courses</a>
+    <a th:href="@{/tutors}">Tutors</a>
+</nav>
+
+<h1>Tutors</h1>
+
+<form class="add" th:action="@{/tutors/add}" th:object="${newTutor}" method="post">
+    <input type="text" placeholder="Tutor ID" th:field="*{tutorId}" required/>
+    <input type="text" placeholder="First Name" th:field="*{firstName}" required/>
+    <input type="text" placeholder="Last Name" th:field="*{lastName}" required/>
+    <input type="text" placeholder="Department" th:field="*{department}"/>
+    <button type="submit" style="grid-column: span 4;">Add Tutor</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Tutor ID</th><th>First Name</th><th>Last Name</th><th>Department</th><th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${tutors}">
+        <td th:text="${t.tutorId}"></td>
+        <td th:text="${t.firstName}"></td>
+        <td th:text="${t.lastName}"></td>
+        <td th:text="${t.department}"></td>
+        <td><a th:href="@{/tutors/delete/{id}(id=${t.tutorId})}">Delete</a></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

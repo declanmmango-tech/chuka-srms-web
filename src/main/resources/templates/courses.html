@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses - SRMS</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f6f8; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #007bff; color: white; }
+        form.add { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        input { padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #28a745; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+        a { color: #dc3545; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        nav a { margin-right: 15px; color: #007bff; }
+        .search-bar { margin-bottom: 15px; display: flex; gap: 8px; }
+        .pagination { margin-top: 15px; display: flex; gap: 8px; align-items: center; }
+        .pagination a { color: #007bff; padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/home}">Home</a>
+    <a th:href="@{/students}">Students</a>
+    <a th:href="@{/courses}">Courses</a>
+    <a th:href="@{/tutors}">Tutors</a>
+    <a th:href="@{/enrollments}">Enrollments</a>
+    <a th:href="@{/results}">Results</a>
+    <a th:href="@{/allocations}">Allocations</a>
+    <a th:href="@{/reports}">Reports</a>
+    <a th:href="@{/change-password}">Change Password</a>
+</nav>
+
+<h1>Courses</h1>
+
+<form class="search-bar" th:action="@{/courses}" method="get">
+    <input type="text" name="search" th:value="${search}" placeholder="Search by ID, name or department"/>
+    <button type="submit" style="background:#007bff;">Search</button>
+</form>
+
+<form class="add" th:action="@{/courses/add}" th:object="${newCourse}" method="post">
+    <input type="text" placeholder="Course ID" th:field="*{courseId}" required/>
+    <input type="text" placeholder="Course Name" th:field="*{courseName}" required/>
+    <input type="number" placeholder="Credits" th:field="*{credits}" required/>
+    <input type="text" placeholder="Department" th:field="*{department}"/>
+    <button type="submit" style="grid-column: span 4;">Add Course</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Course ID</th><th>Name</th><th>Credits</th><th>Department</th><th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.courseId}"></td>
+        <td th:text="${c.courseName}"></td>
+        <td th:text="${c.credits}"></td>
+        <td th:text="${c.department}"></td>
+        <td>
+            <a th:href="@{/courses/edit/{id}(id=${c.courseId})}" style="color:#007bff;">Edit</a>
+            &nbsp;|&nbsp;
+            <a th:href="@{/courses/delete/{id}(id=${c.courseId})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="pagination">
+    <a th:if="${page > 0}" th:href="@{/courses(page=${page - 1}, search=${search})}">← Previous</a>
+    <span>Page <span th:text="${page + 1}"></span> of <span th:text="${totalPages}"></span></span>
+    <a th:if="${page + 1 < totalPages}" th:href="@{/courses(page=${page + 1}, search=${search})}">Next →</a>
+</div>
+
+</body>
+</html>
