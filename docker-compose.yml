@@ -12,10 +12,11 @@ services:
       - mysql-data:/var/lib/mysql
       - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pInstaking12"]
-      interval: 10s
+      test: ["CMD", "mysql", "-h", "127.0.0.1", "-uroot", "-pInstaking12", "-e", "SELECT 1"]
+      interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+      start_period: 40s
 
   app:
     build: .
@@ -29,6 +30,7 @@ services:
       DB_PASSWORD: Instaking12
     ports:
       - "8080:8080"
+    restart: on-failure
 
 volumes:
   mysql-data:

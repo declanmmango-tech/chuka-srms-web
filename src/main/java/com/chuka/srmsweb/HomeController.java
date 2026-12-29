@@ -1,11 +1,10 @@
 package com.chuka.srmsweb;
 
-import org.springframework.security.core.Authentication;
+import java.security.Principal;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import com.chuka.srmsweb.CustomUserDetailsService.SrmsUserDetails;
 
 @Controller
 public class HomeController {
@@ -16,11 +15,8 @@ public class HomeController {
     }
 
     @GetMapping("/home")
-    public String home(Model model, Authentication auth) {
-        SrmsUserDetails user = (SrmsUserDetails) auth.getPrincipal();
-        model.addAttribute("username", user.getUsername());
-        model.addAttribute("role", user.getRole());
-        model.addAttribute("linkedStudentId", user.getLinkedStudentId());
+    public String home(Model model, Principal principal) {
+        model.addAttribute("username", principal.getName());
         return "home";
     }
 }

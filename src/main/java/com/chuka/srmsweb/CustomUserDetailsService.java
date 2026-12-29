@@ -1,3 +1,4 @@
+
 package com.chuka.srmsweb;
 
 import java.util.Collection;
@@ -39,9 +40,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         return users.get(0);
     }
 
-    /** Custom UserDetails that also stores the linked student ID */
     public static class SrmsUserDetails implements UserDetails {
-
         private final String username;
         private final String password;
         private final String role;
@@ -62,7 +61,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
         @Override public String getPassword() { return password; }
         @Override public String getUsername() { return username; }
-
         @Override public boolean isAccountNonExpired()     { return true; }
         @Override public boolean isAccountNonLocked()      { return true; }
         @Override public boolean isCredentialsNonExpired() { return true; }
