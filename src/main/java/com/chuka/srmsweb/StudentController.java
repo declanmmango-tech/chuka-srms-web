@@ -8,7 +8,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -48,14 +47,14 @@ public class StudentController {
         return "redirect:/students";
     }
 
-    @GetMapping("/delete/{id}")
-    public String delete(@PathVariable String id) {
+    @GetMapping("/delete")
+    public String delete(@RequestParam String id) {
         repo.deleteById(id);
         return "redirect:/students";
     }
 
-    @GetMapping("/edit/{id}")
-    public String edit(@PathVariable String id, Model model) {
+    @GetMapping("/edit")
+    public String edit(@RequestParam String id, Model model) {
         Student s = repo.findById(id).orElse(null);
         if (s == null) return "redirect:/students";
         model.addAttribute("student", s);

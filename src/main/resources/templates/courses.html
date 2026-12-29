@@ -62,9 +62,9 @@
         <td th:text="${c.credits}"></td>
         <td th:text="${c.department}"></td>
         <td>
-            <a th:href="@{/courses/edit/{id}(id=${c.courseId})}" style="color:#007bff;">Edit</a>
+            <a th:href="@{/courses/edit(id=${c.courseId})}" style="color:#007bff;">Edit</a>
             &nbsp;|&nbsp;
-            <a th:href="@{/courses/delete/{id}(id=${c.courseId})}">Delete</a>
+            <a th:href="@{/courses/delete(id=${c.courseId})}">Delete</a>
         </td>
     </tr>
     </tbody>

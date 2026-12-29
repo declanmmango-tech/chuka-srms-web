@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS students (
   major VARCHAR(50),
   current_semester INT DEFAULT 1,
   current_year INT DEFAULT 1,
-  academic_status VARCHAR(50) DEFAULT 'Active'
+  academic_status VARCHAR(50) DEFAULT 'Active',
+  email VARCHAR(100)
 );
 
 CREATE TABLE IF NOT EXISTS courses (
@@ -66,8 +67,8 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 INSERT INTO students VALUES
-('CHUKA/COMP/2023/001','Alice','Smith','2002-09-01','Computer Science',1,1,'Active'),
-('CHUKA/COMP/2023/002','Bob','Johnson','2001-03-15','Computer Science',1,1,'Active');
+('CHUKA/COMP/2023/001','Alice','Smith','2002-09-01','Computer Science',1,1,'Active','alice@example.com'),
+('CHUKA/COMP/2023/002','Bob','Johnson','2001-03-15','Computer Science',1,1,'Active','bob@example.com');
 
 INSERT INTO courses VALUES
 ('CSCI223','Introduction to Java Programming',3,'Computer Science'),
@@ -91,5 +92,5 @@ INSERT INTO course_allocations VALUES
 ('ALLOC2024S1C002','MATH210','TUT002',1,1);
 
 INSERT INTO users (username, password_hash, role, linked_student_id) VALUES
-('admin', '$2a$10$9iiNKR5o.a9rQgsqcChveuK4UpV7zcAD.qRJK21Dm3OsnWE.nepEu', 'ADMIN', NULL),
-('alice', '$2a$10$9iiNKR5o.a9rQgsqcChveuK4UpV7zcAD.qRJK21Dm3OsnWE.nepEu', 'STUDENT', 'CHUKA/COMP/2023/001');
+('admin', '$2a$10$ZsCuphf1lFjoXPbTdsYcJOtl3drD4uy/mA0aYRnNS7wQrx05eeDxS', 'ADMIN', NULL),
+('alice', '$2a$10$ZsCuphf1lFjoXPbTdsYcJOtl3drD4uy/mA0aYRnNS7wQrx05eeDxS', 'STUDENT', 'CHUKA/COMP/2023/001');

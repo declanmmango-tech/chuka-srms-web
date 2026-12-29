@@ -28,6 +28,12 @@ services:
       DB_URL: jdbc:mysql://db:3306/chuka_university_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       DB_USER: root
       DB_PASSWORD: Instaking12
+      MAIL_HOST: sandbox.smtp.mailtrap.io
+      MAIL_PORT: "2525"
+      MAIL_USER: 9ac2e3b7715476
+      MAIL_PASSWORD: 449ab4e164570d
+      MAIL_FROM: no-reply@chuka-srms.local
+      MAIL_NOTIFICATIONS: "true"
     ports:
       - "8080:8080"
     restart: on-failure

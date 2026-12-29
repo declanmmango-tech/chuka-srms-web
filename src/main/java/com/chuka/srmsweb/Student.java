@@ -36,7 +36,9 @@ public class Student {
     @Column(name = "academic_status", length = 50)
     private String academicStatus;
 
-    // Getters and setters
+    @Column(length = 100)
+    private String email;
+
     public String getStudentId() { return studentId; }
     public void setStudentId(String studentId) { this.studentId = studentId; }
 
@@ -60,4 +62,7 @@ public class Student {
 
     public String getAcademicStatus() { return academicStatus; }
     public void setAcademicStatus(String academicStatus) { this.academicStatus = academicStatus; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 }
