@@ -25,6 +25,13 @@
     <h2 th:text="${tutor.firstName + ' ' + tutor.lastName + ' (' + tutor.tutorId + ')'}"></h2>
     <p><strong>Department:</strong> <span th:text="${tutor.department}"></span></p>
 
+    <p>
+        <a th:href="@{/reports/tutor/pdf(tutorId=${tutor.tutorId})}"
+           style="display:inline-block; padding:10px 18px; background:#dc3545; color:white; text-decoration:none; border-radius:4px;">
+            Download PDF
+        </a>
+    </p>
+
     <table>
         <thead>
         <tr><th>Allocation ID</th><th>Course ID</th><th>Semester</th><th>Year</th></tr>

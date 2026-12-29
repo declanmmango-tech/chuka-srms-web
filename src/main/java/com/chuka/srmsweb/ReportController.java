@@ -24,6 +24,7 @@ public class ReportController {
     @Autowired private ExaminationResultRepository resultRepo;
     @Autowired private CourseAllocationRepository allocationRepo;
     @Autowired private TranscriptPdfService pdfService;
+    @Autowired private ReportPdfService reportPdfService;
 
     private boolean isAdmin(Authentication auth) {
         SrmsUserDetails u = (SrmsUserDetails) auth.getPrincipal();
@@ -114,6 +115,16 @@ public class ReportController {
         return "course_report";
     }
 
+    @GetMapping("/course/pdf")
+    public ResponseEntity<byte[]> coursePdf(@RequestParam String courseId, Authentication auth) throws Exception {
+        if (!isAdmin(auth)) throw new IllegalStateException("Admin only");
+        byte[] pdf = reportPdfService.courseEnrollmentReport(courseId);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDispositionFormData("attachment", "course_" + courseId + ".pdf");
+        return ResponseEntity.ok().headers(headers).body(pdf);
+    }
+
     @GetMapping("/tutor")
     public String tutorReport(@RequestParam String tutorId, Model model, Authentication auth) {
         if (!isAdmin(auth)) return "redirect:/reports/transcript";
@@ -123,5 +134,15 @@ public class ReportController {
         model.addAttribute("tutor", tutor);
         model.addAttribute("allocations", allocations);
         return "tutor_report";
+    }
+
+    @GetMapping("/tutor/pdf")
+    public ResponseEntity<byte[]> tutorPdf(@RequestParam String tutorId, Authentication auth) throws Exception {
+        if (!isAdmin(auth)) throw new IllegalStateException("Admin only");
+        byte[] pdf = reportPdfService.tutorCourseLoadReport(tutorId);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDispositionFormData("attachment", "tutor_" + tutorId + ".pdf");
+        return ResponseEntity.ok().headers(headers).body(pdf);
     }
 }

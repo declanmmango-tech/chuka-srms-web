@@ -26,6 +26,13 @@
     <p><strong>Department:</strong> <span th:text="${course.department}"></span></p>
     <p><strong>Credits:</strong> <span th:text="${course.credits}"></span></p>
 
+    <p>
+        <a th:href="@{/reports/course/pdf(courseId=${course.courseId})}"
+           style="display:inline-block; padding:10px 18px; background:#dc3545; color:white; text-decoration:none; border-radius:4px;">
+            Download PDF
+        </a>
+    </p>
+
     <table>
         <thead>
         <tr><th>Enrollment ID</th><th>Student ID</th><th>Semester</th><th>Year</th><th>Date</th></tr>
